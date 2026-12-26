@@ -1,4 +1,4 @@
-/* Glow Up Streak '27 — challenge page */
+/* Reset 2027 — challenge page */
 :root {
   --bg: #141110;
   --card: #241d1a;
@@ -115,3 +115,13 @@ legend { font-weight: 600; margin-bottom: .45rem; }
 .visit { margin-top: 2.2rem; color: var(--muted); }
 .visit h2 { color: var(--cream); font-size: 1.2rem; }
 .visit p { margin: .3rem 0; }
+
+/* Header: name and Call on one line, vertically centred */
+.top { flex-wrap: nowrap; }
+.brand { display: flex; flex-direction: column; line-height: 1.2; gap: .1rem; }
+.brand b { color: var(--clay); font-weight: 800; }
+.brand span { font-size: .68rem; letter-spacing: .04em; }
+.top-link {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem; text-decoration: none;
+  background: var(--clay); color: var(--ink); font-weight: 800; padding: .45rem 1rem; border-radius: 999px;
+}

@@ -1,4 +1,4 @@
-/* Glow Up Streak '27
+/* Reset 2027
    Sign-ups and daily check-ins are sent to a Google Form owned by the clinic
    (responses land in a private Google Sheet). This phone also keeps its own
    copy in localStorage so the page can show the streak. */
@@ -19,7 +19,7 @@
   };
 
   var SIGNUP_CLOSES = "2026-12-31"; // last day to sign up (IST)
-  var LAST_DAY = "2027-01-04";      // last day the streak runs / visit day
+  var DAYS = 21;                    // each streak runs 21 days from sign-up
   var KEY = "glowup27";
 
   var LEVELS = [
@@ -130,22 +130,21 @@
     var picked = Array.prototype.map.call(choices.querySelectorAll("input:checked"), function (b) { return b.value; });
     var boss = picked.indexOf("boss") !== -1;
     var levels = picked.filter(function (v) { return v !== "boss"; });
-    var visitEl = signupForm.querySelector('input[name="visit"]:checked');
 
     if (!name) { signupMsg.textContent = "Add your name."; return; }
     if (!phone) { signupMsg.textContent = "Add a 10-digit Indian mobile number."; return; }
     if (boss && levels.length !== 3) { signupMsg.textContent = "Boss Level: tick exactly 3 levels."; return; }
     if (!boss && levels.length !== 1) { signupMsg.textContent = "Pick a level."; return; }
-    if (!visitEl) { signupMsg.textContent = "Pick the day you'll come in."; return; }
     if (!document.getElementById("s-consent").checked) { signupMsg.textContent = "Tick the box so we can save your streak."; return; }
 
-    var p = { name: name, phone: phone, ig: ig, levels: levels, boss: boss, visit: visitEl.value, start: today, days: {} };
+    var p = { name: name, phone: phone, ig: ig, levels: levels, boss: boss, start: today, days: {} };
     var old = load();
     if (old && old.phone === phone) { p.days = old.days || {}; p.start = old.start || today; }
+    var ends = addDays(p.start, DAYS - 1);
 
     var btn = signupForm.querySelector("button[type=submit]");
     btn.disabled = true;
-    send({ type: "signup", phone: phone, name: name, ig: ig, challenge: levelNames(p), visit: p.visit, day: today })
+    send({ type: "signup", phone: phone, name: name, ig: ig, challenge: levelNames(p), visit: "Ends " + ends, day: today })
       .then(function () {
         save(p);
         signupMsg.className = "msg ok";
@@ -177,8 +176,8 @@
     // Chain from start to the last day
     var chain = document.getElementById("chain");
     chain.innerHTML = "";
-    var total = Math.max(1, diffDays(p.start, LAST_DAY) + 1);
-    for (var i = 0; i < total; i++) {
+    var lastDay = addDays(p.start, DAYS - 1);
+    for (var i = 0; i < DAYS; i++) {
       var d = addDays(p.start, i);
       var el = document.createElement("div");
       el.className = "day" + (p.days[d] ? " done" : "") + (d === today ? " today" : "") + (d < today && !p.days[d] ? " missed" : "");
@@ -188,7 +187,7 @@
 
     var dayN = diffDays(p.start, today) + 1;
     tasksEl.innerHTML = "";
-    var over = today > LAST_DAY;
+    var over = today > lastDay;
     var notStarted = today < p.start;
     p.levels.forEach(function (id) {
       var li = document.createElement("li");
@@ -200,18 +199,18 @@
       tasksEl.appendChild(li);
     });
 
-    document.getElementById("today-title").textContent = over ? "The streak is over" : "Day " + dayN + " check-in";
+    document.getElementById("today-title").textContent = over ? "Your 21 days are done" : "Day " + dayN + " of " + DAYS;
     if (over) {
       tasksEl.innerHTML = "";
       checkinBtn.hidden = true;
       checkinMsg.className = "msg ok";
-      checkinMsg.textContent = "Thanks for playing. Your check-ins are saved with the clinic.";
+      checkinMsg.textContent = "Come in to the clinic and tell us your number. Your check-ins are saved with us.";
     } else if (p.days[today]) {
       checkinBtn.disabled = true;
       checkinBtn.classList.add("done");
       checkinBtn.textContent = "Today's locked in";
       checkinMsg.className = "msg ok";
-      checkinMsg.textContent = "Come back tomorrow to keep it going.";
+      checkinMsg.textContent = dayN >= DAYS ? "That was day 21. Come in to the clinic and tell us your number." : "Come back tomorrow to keep it going.";
     } else {
       checkinBtn.disabled = notStarted;
       checkinBtn.classList.remove("done");
@@ -237,7 +236,7 @@
     var streak = streakOf(p, today);
     var done = p.levels.map(function (id) { return levelById(id).task(dayN); }).join("; ");
     checkinBtn.disabled = true;
-    send({ type: "checkin", phone: p.phone, name: p.name, ig: p.ig, challenge: levelNames(p), visit: p.visit, day: today, tasks: done, streak: streak })
+    send({ type: "checkin", phone: p.phone, name: p.name, ig: p.ig, challenge: levelNames(p), visit: "Ends " + addDays(p.start, DAYS - 1), day: today, tasks: done, streak: streak })
       .then(function () { save(p); render(); })
       .catch(function () {
         delete p.days[today];

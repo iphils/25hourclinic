@@ -237,12 +237,12 @@
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* New Year Glow Up Streak promo: banner + one pop-up per visit ------- */
+  /* Reset 2027 promo: banner + one pop-up per visit ------- */
   (function () {
     var bar = document.getElementById("promo-bar");
     var pop = document.getElementById("promo-pop");
     var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
-    if (today > "2027-01-04") {
+    if (today > "2027-01-20") {
       if (bar) bar.hidden = true;
       return;
     }

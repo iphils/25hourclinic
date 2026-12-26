@@ -485,7 +485,7 @@ img, svg, iframe { max-width: 100%; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ── New Year Glow Up Streak promo (remove after Jan 4, 2027) ── */
+/* ── Reset 2027 promo (remove after Jan 20, 2027) ── */
 .promo-bar {
   display: block; background: #141110; color: #F6EEE6; text-align: center; text-decoration: none;
   padding: .55rem 1rem; font-size: .9rem; line-height: 1.4;
