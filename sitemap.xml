@@ -32,4 +32,10 @@
       <image:title>Dr. Paul Prince Pokkatt, MBBS, General Practitioner</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://25hourclinic.org/streak/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

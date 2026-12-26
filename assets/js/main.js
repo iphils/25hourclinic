@@ -236,4 +236,24 @@
   /* Footer year ------------------------------------------------------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* New Year Glow Up Streak promo: banner + one pop-up per visit ------- */
+  (function () {
+    var bar = document.getElementById("promo-bar");
+    var pop = document.getElementById("promo-pop");
+    var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+    if (today > "2027-01-04") {
+      if (bar) bar.hidden = true;
+      return;
+    }
+    if (!pop) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem("glowup27-pop") === "1"; } catch (e) {}
+    if (seen) return;
+    setTimeout(function () { pop.hidden = false; }, 2500);
+    pop.querySelector(".promo-close").addEventListener("click", function () {
+      pop.hidden = true;
+      try { sessionStorage.setItem("glowup27-pop", "1"); } catch (e) {}
+    });
+  })();
 })();
