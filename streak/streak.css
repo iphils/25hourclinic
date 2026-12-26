@@ -1,21 +1,21 @@
 /* Reset 2027 — challenge page */
 :root {
-  --bg: #141110;
-  --card: #241d1a;
-  --card-2: #2e2521;
-  --clay: #D97757;
-  --cream: #F6EEE6;
-  --muted: #BEB2A8;
-  --lime: #D4F25A;
-  --ink: #1F1A17;
-  --line: #3a302b;
+  --bg: #0E1726;
+  --card: #17243A;
+  --card-2: #1E2E48;
+  --clay: #C9A45C;
+  --cream: #F4EFE6;
+  --muted: #A9B3C1;
+  --lime: #EAD9AE;
+  --ink: #0E1726;
+  --line: #33435C;
 }
 [hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: radial-gradient(900px 500px at 90% -10%, #3c2018 0%, transparent 60%), var(--bg);
+  background: radial-gradient(900px 500px at 90% -10%, #1E3050 0%, transparent 60%), var(--bg);
   color: var(--cream);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
@@ -106,7 +106,7 @@ legend { font-weight: 600; margin-bottom: .45rem; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.done { background: var(--lime); }
 .msg { min-height: 1.2em; font-weight: 600; margin: 0 0 .7rem; }
-.msg.err { color: #ff9b85; }
+.msg.err { color: #F2A7A0; }
 .msg.ok { color: var(--lime); }
 .small { color: var(--muted); font-size: .85rem; margin: .8rem 0 0; }
 .link { background: none; border: 0; color: var(--lime); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
