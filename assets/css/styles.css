@@ -485,7 +485,7 @@ img, svg, iframe { max-width: 100%; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ── Reset 2027 promo (remove after Jan 20, 2027) ── */
+/* ── Hello Health 2027 promo ── */
 .promo-bar {
   display: block; background: #0E1726; color: #F4EFE6; text-align: center; text-decoration: none;
   padding: .55rem 1rem; font-size: .9rem; line-height: 1.4;

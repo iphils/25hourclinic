@@ -1,4 +1,4 @@
-/* Reset 2027
+/* Hello Health 2027
    Sign-ups and daily check-ins are sent to a Google Form owned by the clinic
    (responses land in a private Google Sheet). This phone also keeps its own
    copy in localStorage so the page can show the streak. */
@@ -18,7 +18,9 @@
     streak: "entry.1219619955"
   };
 
-  var SIGNUP_CLOSES = "2026-12-31"; // last day to sign up (IST)
+  // Read-only lookup in the clinic's sheet: given a phone number, returns that
+  // person's level, start day and check-in days (no names or other people).
+  var LOOKUP = "";
   var DAYS = 21;                    // each streak runs 21 days from sign-up
   var KEY = "glowup27";
 
@@ -78,6 +80,32 @@
     return n;
   }
 
+
+  function levelIdsFromName(text) {
+    var t = (text || "").replace(/^Boss Level:\s*/, "");
+    return t.split(" + ").map(function (n) {
+      var l = LEVELS.filter(function (x) { return x.name === n.trim(); })[0];
+      return l && l.id;
+    }).filter(Boolean);
+  }
+
+  // Ask the clinic's sheet for this number's streak. Resolves to null when
+  // the lookup isn't set up, the number isn't found, or the network fails.
+  function fetchSaved(phone) {
+    if (!LOOKUP) return Promise.resolve(null);
+    return fetch(LOOKUP + "?phone=" + encodeURIComponent(phone))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.found || !d.start) return null;
+        var levels = levelIdsFromName(d.challenge);
+        if (!levels.length) return null;
+        var days = {};
+        (d.days || []).forEach(function (x) { days[x] = levels.slice(); });
+        return { start: d.start, levels: levels, boss: /^Boss Level/.test(d.challenge || ""), days: days, name: d.name || "" };
+      })
+      .catch(function () { return null; });
+  }
+
   /* ── Level cards and sign-up choices ─────────────────── */
   var grid = document.getElementById("levels");
   var choices = document.getElementById("s-levels");
@@ -115,11 +143,6 @@
   var signupMsg = document.getElementById("signup-msg");
   var today = todayIST();
 
-  if (today > SIGNUP_CLOSES) {
-    signupForm.hidden = true;
-    document.getElementById("closed").hidden = false;
-  }
-
   signupForm.addEventListener("submit", function (e) {
     e.preventDefault();
     signupMsg.className = "msg err";
@@ -138,20 +161,32 @@
     if (!document.getElementById("s-consent").checked) { signupMsg.textContent = "Tick the box so we can save your streak."; return; }
 
     var p = { name: name, phone: phone, ig: ig, levels: levels, boss: boss, start: today, days: {} };
-    var old = load();
-    if (old && old.phone === phone) { p.days = old.days || {}; p.start = old.start || today; }
-    var ends = addDays(p.start, DAYS - 1);
-
     var btn = signupForm.querySelector("button[type=submit]");
     btn.disabled = true;
-    send({ type: "signup", phone: phone, name: name, ig: ig, challenge: levelNames(p), visit: "Ends " + ends, day: today })
+
+    fetchSaved(phone).then(function (saved) {
+      if (saved) {
+        // Already signed up with this number: carry on with that streak.
+        p.levels = saved.levels; p.boss = saved.boss; p.start = saved.start; p.days = saved.days;
+        save(p);
+        signupMsg.className = "msg ok";
+        signupMsg.textContent = "Welcome back. This number already has a streak, so we loaded it.";
+        render();
+        document.getElementById("today").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      var old = load();
+      if (old && old.phone === phone) { p.days = old.days || {}; p.start = old.start || today; }
+      var ends = addDays(p.start, DAYS - 1);
+      return send({ type: "signup", phone: phone, name: name, ig: ig, challenge: levelNames(p), visit: "Ends " + ends, day: today })
       .then(function () {
         save(p);
         signupMsg.className = "msg ok";
         signupMsg.textContent = "You're in. Your streak starts today.";
         render();
         document.getElementById("today").scrollIntoView({ behavior: "smooth", block: "start" });
-      })
+      });
+    })
       .catch(function () {
         signupMsg.textContent = "Couldn't reach the clinic just now. Check your internet and try again.";
       })
@@ -253,6 +288,50 @@
       document.getElementById("signup").scrollIntoView({ behavior: "smooth" });
     }
   });
+
+  /* ── Already joined? Load a streak by number ─────────── */
+  var loginBox = document.getElementById("login");
+  var loginMsg = document.getElementById("login-msg");
+  if (!LOOKUP) loginBox.hidden = true;
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var phone = cleanPhone(document.getElementById("l-phone").value);
+    loginMsg.className = "msg err";
+    if (!phone) { loginMsg.textContent = "Add a 10-digit Indian mobile number."; return; }
+    var btn = this.querySelector("button");
+    btn.disabled = true;
+    loginMsg.className = "msg";
+    loginMsg.textContent = "Looking up your streak…";
+    fetchSaved(phone).then(function (saved) {
+      btn.disabled = false;
+      if (!saved) {
+        loginMsg.className = "msg err";
+        loginMsg.textContent = "We couldn't find that number. Check it, or join below.";
+        return;
+      }
+      var old = load();
+      var days = saved.days;
+      if (old && old.phone === phone) Object.keys(old.days || {}).forEach(function (d) { days[d] = old.days[d]; });
+      save({ name: saved.name || (old && old.phone === phone ? old.name : "there"), phone: phone, ig: "", levels: saved.levels, boss: saved.boss, start: saved.start, days: days });
+      loginMsg.className = "msg ok";
+      loginMsg.textContent = "Found it. Your streak is above.";
+      render();
+      document.getElementById("today").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Keep this phone in step with the clinic's record (check-ins made on another phone).
+  (function () {
+    var p = load();
+    if (!p) return;
+    fetchSaved(p.phone).then(function (saved) {
+      if (!saved) return;
+      var changed = false;
+      Object.keys(saved.days).forEach(function (d) { if (!p.days[d]) { p.days[d] = saved.days[d]; changed = true; } });
+      if (saved.start < p.start) { p.start = saved.start; changed = true; }
+      if (changed) { save(p); render(); }
+    });
+  })();
 
   render();
 })();

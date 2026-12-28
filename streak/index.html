@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reset 2027 — New Year challenge | 25th Hour Clinic</title>
-<meta name="description" content="Pick a healthy challenge, tick it off every day from the day you sign up, keep it going for 21 days, and your doctor consultation at 25th Hour Clinic, Thrippunithura is on us. Sign up by Dec 31.">
+<title>Hello Health 2027 — New Year challenge | 25th Hour Clinic</title>
+<meta name="description" content="Pick a healthy challenge, tick it off every day from the day you sign up, keep it going for 21 days, and your doctor consultation at 25th Hour Clinic, Thrippunithura is on us.">
 <meta name="theme-color" content="#0E1726">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Reset 2027 — 25th Hour Clinic">
-<meta property="og:description" content="Pick a level, start your streak the day you sign up, keep it for 21 days and get a free doctor consultation. Sign-ups close Dec 31.">
+<meta property="og:title" content="Hello Health 2027 — 25th Hour Clinic">
+<meta property="og:description" content="Pick a level, start your streak the day you sign up, keep it for 21 days and get a free doctor consultation.">
 <meta property="og:url" content="https://25hourclinic.org/streak/">
 <meta property="og:image" content="https://25hourclinic.org/assets/img/social-preview.jpg">
 <link rel="canonical" href="https://25hourclinic.org/streak/">
@@ -29,10 +29,10 @@
 
   <section class="hero">
     <span class="sticker">New Year</span>
-    <h1><span>Reset</span><span class="accent">2027</span></h1>
+    <h1><span>Hello</span><span>Health</span><span class="accent">2027</span></h1>
     <p class="lede">21 days to kick-start a habit. Pick a level, start the day you sign up, and don't break the chain.</p>
     <ol class="how">
-      <li><b>Sign up by Dec 31</b> with your phone number.</li>
+      <li><b>Sign up any day</b> with your phone number. Your 21 days start that day.</li>
       <li><b>Tick off your challenge</b> here every day for 21 days. We save every check-in.</li>
       <li><b>Finish your 21 days and come in.</b> Tell us your number, we see your streak, and your doctor consultation is on us.</li>
     </ol>
@@ -62,10 +62,20 @@
     <p class="small">Have a health condition? Check with a doctor before you start the step or plank challenge.</p>
   </section>
 
+  <!-- Returning: load a streak by phone number -->
+  <section class="panel" id="login">
+    <h2>Already joined?</h2>
+    <p class="small">Enter the number you signed up with to see your streak on this phone.</p>
+    <form id="login-form" class="row-form" novalidate>
+      <input type="tel" id="l-phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" aria-label="Your mobile number">
+      <button class="btn" type="submit">Show my streak</button>
+    </form>
+    <p class="msg" id="login-msg" role="status"></p>
+  </section>
+
   <!-- Sign-up -->
   <section class="panel" id="signup">
     <h2>Join the streak</h2>
-    <p class="closed" id="closed" hidden>Sign-ups closed on Dec 31. If you signed up, keep ticking off your 21 days here.</p>
     <form id="signup-form" novalidate>
       <label>Your name
         <input type="text" id="s-name" autocomplete="name" required maxlength="60" placeholder="e.g. Anjana">
@@ -84,16 +94,15 @@
       <label class="consent"><input type="checkbox" id="s-consent"> 25th Hour Clinic can save my name, number and check-ins to run this challenge and message me about it.</label>
       <p class="msg" id="signup-msg" role="alert"></p>
       <button class="btn" type="submit">Start my streak</button>
-      <p class="small">Signed up on another phone? Sign up again here with the same number. The clinic still sees all your check-ins.</p>
     </form>
   </section>
 
   <section class="visit">
     <h2>25th Hour Clinic</h2>
-    <p>Doctor consultations · BP and diabetes care · Home visits · Palliative care</p>
+    <p>Physician consultations · Doctor home visits · Palliative care</p>
     <p>Pokkattu Building, Main Road, opposite Nadamel Church, Thrippunithura · Open every day, 9 AM to 9 PM</p>
     <p><a href="tel:+918281447235">+91 82814 47235</a> · <a href="../">25hourclinic.org</a></p>
-    <p class="small">One free consultation per person, for people who signed up by Dec 31 and kept their 21-day streak.</p>
+    <p class="small">One free consultation per person, for people who keep their 21-day streak.</p>
   </section>
 
 </main>

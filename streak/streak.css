@@ -1,4 +1,4 @@
-/* Reset 2027 — challenge page */
+/* Hello Health 2027 — challenge page */
 :root {
   --bg: #0E1726;
   --card: #17243A;
@@ -125,3 +125,9 @@ legend { font-weight: 600; margin-bottom: .45rem; }
   flex: none; display: inline-flex; align-items: center; gap: .35rem; text-decoration: none;
   background: var(--clay); color: var(--ink); font-weight: 800; padding: .45rem 1rem; border-radius: 999px;
 }
+
+/* Already joined? */
+.row-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.row-form input { flex: 1 1 200px; }
+.row-form .btn { flex: 0 0 auto; }
+#login[hidden] { display: none !important; }
