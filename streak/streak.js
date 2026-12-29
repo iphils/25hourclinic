@@ -239,13 +239,13 @@
       tasksEl.innerHTML = "";
       checkinBtn.hidden = true;
       checkinMsg.className = "msg ok";
-      checkinMsg.textContent = "Come in to the clinic and tell us your number. Your check-ins are saved with us.";
+      checkinMsg.textContent = "You finished all 21 days. Well done, keep the habit going.";
     } else if (p.days[today]) {
       checkinBtn.disabled = true;
       checkinBtn.classList.add("done");
       checkinBtn.textContent = "Today's locked in";
       checkinMsg.className = "msg ok";
-      checkinMsg.textContent = dayN >= DAYS ? "That was day 21. Come in to the clinic and tell us your number." : "Come back tomorrow to keep it going.";
+      checkinMsg.textContent = dayN >= DAYS ? "That was day 21. Well done, keep the habit going." : "Come back tomorrow to keep it going.";
     } else {
       checkinBtn.disabled = notStarted;
       checkinBtn.classList.remove("done");
